@@ -1,0 +1,55 @@
+# 🍔 C++ Fast Food Price Comparison Program
+
+# 🧱 C++ Setup Guide: Installing vcpkg + libcurl
+
+This guide walks you step-by-step through installing **vcpkg** and **libcurl** so you can use HTTP requests in C++.
+
+---
+
+# 📁 STEP 1 — Go to a simple folder (Desktop recommended)
+
+Open Command Prompt and type:
+
+```bash
+cd Desktop
+If this does NOT work, try:
+
+cd OneDrive\Desktop
+  
+STEP 2 — Download vcpkg
+
+Run this command:
+
+git clone https://github.com/microsoft/vcpkg
+What should happen:
+Files will download
+A folder named vcpkg will appear on your Desktop
+  ⚠️ If you see this error:
+'git' is not recognized as an internal or external command
+
+That means Git is not installed. Install Git first before continuing.
+  📁 STEP 3 — Enter the vcpkg folder
+cd vcpkg
+⚙️ STEP 4 — Build vcpkg
+
+Run the bootstrap script:
+
+bootstrap-vcpkg.bat
+
+This sets up the vcpkg tool on your system.
+
+📦 STEP 5 — Install libcurl
+
+Run:
+
+vcpkg install curl
+
+This downloads and installs the libcurl library for C++.
+
+🔗 STEP 6 — Connect vcpkg to your system
+
+Run:
+
+vcpkg integrate install
+
+This allows Visual Studio / your compiler to automatically detect installed libraries.
