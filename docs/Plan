@@ -1,0 +1,172 @@
+# 🍔 C++ Fast Food Price Comparison Program
+
+This project is a C++ application that compares fast food restaurant prices and determines:
+- Cheapest restaurant
+- Best value (price per calorie)
+
+It uses the **ChatGPT API** to generate structured menu data in JSON format.
+
+---
+
+# 🧠 How It Works (High-Level)
+
+The program follows this pipeline:
+
+
+C++ Program
+↓
+HTTP Request (libcurl)
+↓
+ChatGPT API
+↓
+JSON Response
+↓
+Parse JSON (nlohmann/json)
+↓
+Analyze Prices + Calories
+↓
+Display Results
+
+
+---
+
+# ⚙️ STEP 1 — Install Required Tools
+
+You need:
+
+## 🧩 1. vcpkg (package manager)
+Used to install libraries easily.
+
+## 🌐 2. libcurl
+Used for HTTP requests.
+
+Install guide:
+👉 Follow vcpkg setup (previous document)
+
+---
+
+## 📦 Install JSON library
+
+Run:
+
+```bash
+vcpkg install nlohmann-json
+📁 STEP 2 — Create Project Structure
+
+Set up your folder like this:
+
+FastFoodComparator/
+│
+├── main.cpp
+├── api.cpp
+├── api.h
+├── analysis.cpp
+├── analysis.h
+└── include/
+🤖 STEP 3 — Create ChatGPT Prompt
+
+Your program will send a prompt like:
+
+Return a JSON object of fast food restaurants.
+
+Each restaurant must include:
+- name
+- items (array)
+- each item includes:
+  - item name
+  - price in USD
+  - calories
+
+Return ONLY valid JSON.
+🌐 STEP 4 — Set Up HTTP Request (libcurl)
+
+Your program will:
+
+Send request to OpenAI API
+Receive JSON response
+
+Example endpoint:
+
+https://api.openai.com/v1/chat/completions
+📡 STEP 5 — Build Request in C++
+
+You will:
+
+Create HTTP POST request
+Add API key
+Send JSON body
+
+Libraries used:
+
+#include <curl/curl.h>
+📥 STEP 6 — Receive API Response
+
+The response comes back as a string:
+
+{
+  "choices": [
+    {
+      "message": {
+        "content": "{ JSON DATA HERE }"
+      }
+    }
+  ]
+}
+
+You must extract:
+
+choices[0].message.content
+🧹 STEP 7 — Parse JSON
+
+Use:
+
+#include <nlohmann/json.hpp>
+
+Convert response:
+
+json data = json::parse(content);
+
+Now you can loop through restaurants.
+
+🔁 STEP 8 — Loop Through Data
+
+Example structure:
+
+for (auto& restaurant : data.items()) {
+    std::string name = restaurant.key();
+
+    for (auto& item : restaurant.value()) {
+        std::string food = item["item"];
+        double price = item["price"];
+        int calories = item["calories"];
+    }
+}
+🧠 STEP 9 — Add Analysis Logic
+💰 Cheapest item
+
+Compare prices:
+
+if (price < cheapestPrice)
+⚖️ Best value (price per calorie)
+double value = price / calories;
+
+Lower value = better deal.
+
+🏆 STEP 10 — Display Results
+
+Output example:
+
+Cheapest Item:
+McDonalds - Fries ($2.49)
+
+Best Value:
+Wendys - Burger (0.011 per calorie)
+📂 STEP 11 — Compile & Run
+
+If using g++:
+
+g++ main.cpp api.cpp analysis.cpp -o app -lcurl
+
+Run:
+
+./app
